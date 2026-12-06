@@ -69,6 +69,15 @@ public class MorphGrid
 
         public Component name()
         {
+            Component custom = com.iiampanda.morph.api.AddonApi.provider.groupName(variants.get(0));
+            if(custom == null)
+            {
+                custom = com.iiampanda.morph.api.AddonApi.provider.name(variants.get(0));
+            }
+            if(custom != null)
+            {
+                return custom;
+            }
             net.minecraft.world.entity.EntityType<?> t = variants.get(0).entityType();
             return t == null ? Component.literal(type.toString()) : t.getDescription();
         }
@@ -106,13 +115,18 @@ public class MorphGrid
 
     public List<Group> groups()
     {
-        java.util.LinkedHashMap<net.minecraft.resources.ResourceLocation, Group> map = new java.util.LinkedHashMap<>();
+        java.util.LinkedHashMap<String, Group> map = new java.util.LinkedHashMap<>();
         String f = filter.toLowerCase(Locale.ROOT);
         for(MorphVariant v : ClientState.DATA.morphs)
         {
+            if(!com.iiampanda.morph.api.AddonApi.provider.visible(v))
+            {
+                continue;
+            }
             if(f.isEmpty() || v.displayName().getString().toLowerCase(Locale.ROOT).contains(f) || v.type.toString().contains(f) || v.variantLabel().toLowerCase(Locale.ROOT).contains(f))
             {
-                map.computeIfAbsent(v.type, Group::new).variants.add(v);
+                String gk = com.iiampanda.morph.api.AddonApi.provider.group(v);
+                map.computeIfAbsent(gk == null ? v.type.toString() : gk, k -> new Group(v.type)).variants.add(v);
             }
         }
         List<Group> list = new ArrayList<>(map.values());
@@ -386,8 +400,8 @@ public class MorphGrid
     {
 
         float size = Math.max(e.getBbHeight(), e.getBbWidth()) * 1.3F;
-        float scale = Math.max(3F, Math.min(28F, 32F / Math.max(0.3F, size)));
-        float angle = spin ? (mc.level.getGameTime() + dt) * 4F : 20F;
+        float scale = Math.max(3F, Math.min(28F, 32F / Math.max(0.3F, size))) * com.iiampanda.morph.api.AddonApi.provider.guiScale(e);
+        float angle = (spin ? (mc.level.getGameTime() + dt) * 4F : 20F) + com.iiampanda.morph.api.AddonApi.provider.guiYaw(e);
         e.tickCount = mc.player.tickCount;
         e.yBodyRot = e.yBodyRotO = 180F + angle;
         e.setYRot(180F + angle);
@@ -396,7 +410,7 @@ public class MorphGrid
         e.xRotO = 0F;
         e.yHeadRot = e.yHeadRotO = 180F + angle;
         Quaternionf pose = new Quaternionf().rotateZ((float)Math.PI);
-        pose.mul(new Quaternionf().rotateX(-10F * ((float)Math.PI / 180F)));
+        pose.mul(new Quaternionf().rotateX(-com.iiampanda.morph.api.AddonApi.provider.guiPitch(e) * ((float)Math.PI / 180F)));
         try
         {
             InventoryScreen.renderEntityInInventory(g, cx, centerY, scale, new Vector3f(0F, e.getBbHeight() / 2F + 0.0625F, 0F), pose, null, e);

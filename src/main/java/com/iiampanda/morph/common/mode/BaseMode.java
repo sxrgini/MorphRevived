@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 
-abstract class BaseMode implements MorphMode
+public abstract class BaseMode implements MorphMode
 {
 
     protected ArrayList<Trait<?>> profileTraits(Player player, MorphVariant variant, boolean useUpgrades)

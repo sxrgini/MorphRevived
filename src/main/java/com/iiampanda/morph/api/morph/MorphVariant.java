@@ -96,6 +96,11 @@ public final class MorphVariant
 
     public MutableComponent displayName()
     {
+        Component custom = com.iiampanda.morph.api.AddonApi.provider.name(this);
+        if(custom != null)
+        {
+            return custom.copy();
+        }
         EntityType<?> t = entityType();
         MutableComponent name = t == null ? Component.literal(type.toString()) : t.getDescription().copy();
         if(baby)
@@ -107,6 +112,11 @@ public final class MorphVariant
 
     public String variantLabel()
     {
+        String custom = com.iiampanda.morph.api.AddonApi.provider.label(this);
+        if(custom != null)
+        {
+            return custom;
+        }
         java.util.List<String> parts = new java.util.ArrayList<>();
         java.util.List<String> keys = new java.util.ArrayList<>(nbt.getAllKeys());
         java.util.Collections.sort(keys);
