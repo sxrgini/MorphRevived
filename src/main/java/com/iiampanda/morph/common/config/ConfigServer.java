@@ -53,7 +53,7 @@ public class ConfigServer
     public boolean biomassBypassAdvancement = true;
 
     public List<String> supportedAttributes = new ArrayList<>(List.of(
-            "minecraft:generic.max_health;more;20",
+            "minecraft:generic.max_health;more",
             "minecraft:generic.knockback_resistance;more",
             "minecraft:generic.movement_speed;more;0.1",
             "minecraft:generic.attack_damage;more",
@@ -135,8 +135,10 @@ public class ConfigServer
             }
         }
         supportedAttributesMap.clear();
-        for(String s : supportedAttributes)
+        for(String raw : supportedAttributes)
         {
+            // older configs shipped max health capped at 20 (no extra health from big mobs); that was the old default
+            String s = raw.equals("minecraft:generic.max_health;more;20") ? "minecraft:generic.max_health;more" : raw;
             String[] split = s.split(";");
             if(split.length < 2)
             {
@@ -148,7 +150,7 @@ public class ConfigServer
             {
                 try { cap = Double.parseDouble(split[2]); } catch(NumberFormatException e) { Morph.LOGGER.error("Invalid cap in supported attribute: {}", s); }
             }
-            Identifier id = Identifier.tryParse(split[0]);
+            Identifier id = resolveAttribute(Identifier.tryParse(split[0]));
             if(id != null)
             {
                 supportedAttributesMap.put(id, new AttributeConfig(split[1].equalsIgnoreCase("more"), cap));
@@ -158,5 +160,18 @@ public class ConfigServer
         {
             morphMode = ModeType.DEFAULT;
         }
+    }
+
+    private static Identifier resolveAttribute(Identifier id)
+    {
+        if(id == null || net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.containsKey(id))
+        {
+            return id;
+        }
+        // vanilla dropped the "generic." prefix from attribute ids in newer versions (and older ones still have it)
+        String path = id.getPath();
+        String alt = path.startsWith("generic.") ? path.substring(8) : "generic." + path;
+        Identifier other = Identifier.fromNamespaceAndPath(id.getNamespace(), alt);
+        return net.minecraft.core.registries.BuiltInRegistries.ATTRIBUTE.containsKey(other) ? other : id;
     }
 }
