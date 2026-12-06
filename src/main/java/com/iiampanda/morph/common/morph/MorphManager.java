@@ -71,7 +71,7 @@ public final class MorphManager
         {
             return false;
         }
-        if(Morph.configServer.biomassBypassAdvancement)
+        if(Morph.configServer.biomassBypassAdvancement || com.iiampanda.morph.api.AddonApi.biomassAlwaysUnlocked)
         {
             return true;
         }
@@ -86,6 +86,10 @@ public final class MorphManager
 
     public static MorphVariant restrictVariant(ServerPlayer player, MorphVariant variant)
     {
+        if(com.iiampanda.morph.api.AddonApi.provider.keepVariant(variant))
+        {
+            return variant;
+        }
         boolean baby = variant.baby;
         boolean variants = !variant.nbt.isEmpty();
         boolean allowBaby = Morph.configServer.allowBabyForms;

@@ -180,5 +180,9 @@ public class Morph
             case ONE_MORPH -> mode = new OneMorphMode();
             default -> mode = new ClassicMode();
         }
+        if(com.iiampanda.morph.api.AddonApi.modeFactory != null)
+        {
+            mode = com.iiampanda.morph.api.AddonApi.modeFactory.get();
+        }
     }
 }
