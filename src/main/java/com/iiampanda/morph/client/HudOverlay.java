@@ -27,7 +27,7 @@ public final class HudOverlay
         int h = g.guiHeight();
         int w = g.guiWidth();
 
-        if(ClientState.usesBiomass() && ClientState.biomassUnlocked)
+        if(ClientState.usesBiomass() && ClientState.biomassUnlocked && !com.iiampanda.morph.api.AddonApi.hideResourceBar)
         {
             double max = Upgrades.maxBiomass(ClientState.DATA);
             double cur = ClientState.DATA.biomass;
@@ -37,7 +37,7 @@ public final class HudOverlay
             g.fill(x, y, x + (int)(bw * Math.min(1D, cur / max)), y + 7, com.iiampanda.morph.api.AddonApi.barFill);
             String text = String.format(Locale.ROOT, "%.0f / %.0f", cur, max);
             g.drawString(mc.font, Component.translatable(com.iiampanda.morph.api.AddonApi.resourceNameKey), x, y + 10, com.iiampanda.morph.api.AddonApi.barLabel, true);
-            g.drawString(mc.font, text, x + bw - mc.font.width(text), y + 10, 0xFFFFFF, true);
+            g.drawString(mc.font, text, Math.max(x + bw - mc.font.width(text), x + mc.font.width(Component.translatable(com.iiampanda.morph.api.AddonApi.resourceNameKey)) + 8), y + 10, 0xFFFFFF, true);
         }
 
         if(FrogHopClient.charge > 0F)
