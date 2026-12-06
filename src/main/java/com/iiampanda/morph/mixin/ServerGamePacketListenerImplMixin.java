@@ -55,6 +55,11 @@ public abstract class ServerGamePacketListenerImplMixin
     {
         if(entity instanceof Player player)
         {
+            if(com.iiampanda.morph.api.AddonApi.keepAirborne.test(player))
+            {
+                cir.setReturnValue(Integer.MAX_VALUE / 2);
+                return;
+            }
             for(Trait<?> trait : MorphApi.getMorphInfo(player).traits)
             {
                 if(trait instanceof FlyAbility || trait instanceof FlightFlapAbility)
