@@ -54,7 +54,7 @@ public final class Upgrades
                     BiomassUpgradeInfo info = GSON.fromJson(r, BiomassUpgradeInfo.class);
                     if(info != null && info.id != null)
                     {
-                        TREE.put(info.id, info);
+                        if(!com.iiampanda.morph.api.AddonApi.hiddenUpgrades.contains(info.id)) TREE.put(info.id, info);
                     }
                 }
                 catch(Exception e)
@@ -84,7 +84,7 @@ public final class Upgrades
             {
                 for(BiomassUpgradeInfo i : arr)
                 {
-                    TREE.put(i.id, i);
+                    if(!com.iiampanda.morph.api.AddonApi.hiddenUpgrades.contains(i.id)) TREE.put(i.id, i);
                 }
             }
         }
@@ -168,6 +168,14 @@ public final class Upgrades
 
     public static double maxBiomass(PlayerData data)
     {
+        if(com.iiampanda.morph.api.AddonApi.maxOverride != null)
+        {
+            double o = com.iiampanda.morph.api.AddonApi.maxOverride.applyAsDouble(data);
+            if(o > 0D)
+            {
+                return o;
+            }
+        }
         return Math.max(1D, value(data, ID_BIOMASS_CAPACITY));
     }
 
