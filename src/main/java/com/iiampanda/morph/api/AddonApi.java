@@ -58,6 +58,8 @@ public final class AddonApi
 
     public static volatile boolean keysDisabled = false;
     public static volatile boolean hideResourceBar = false;
+    /** Players for whom the server should not apply the "floating too long" kick (addons that hold players in midair). */
+    public static volatile java.util.function.Predicate<net.minecraft.world.entity.player.Player> keepAirborne = p -> false;
     public static volatile java.util.function.ToDoubleFunction<com.iiampanda.morph.common.save.PlayerData> maxOverride = null;
     public static final java.util.Set<String> hiddenUpgrades = java.util.concurrent.ConcurrentHashMap.newKeySet();
     public static volatile String resourceNameKey = "morph.hud.biomass";
