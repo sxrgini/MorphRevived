@@ -33,7 +33,7 @@ public class MorphFabricClient implements ClientModInitializer
         register(Packets.SyncSwallowed.TYPE);
 
         ClientTickEvents.END_CLIENT_TICK.register(MorphClient::tick);
-        HudElementRegistry.addLast(net.minecraft.resources.Identifier.fromNamespaceAndPath("morph", "hud"), HudOverlay::render);
+        HudElementRegistry.addLast(net.minecraft.resources.Identifier.fromNamespaceAndPath("morph", "hud"), g -> HudOverlay.render(g, g.deltaTracker()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> MorphClient.onDisconnect());
     }
 

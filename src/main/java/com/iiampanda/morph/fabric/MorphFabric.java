@@ -28,7 +28,7 @@ public class MorphFabric implements ModInitializer
     public void onInitialize()
     {
         Platform.set(new FabricPlatform());
-        Morph.init("Fabric 26.3");
+        Morph.init("Fabric 26.4");
         Registry.register(BuiltInRegistries.SOUND_EVENT, Morph.SOUND_ID, Morph.MORPH_SOUND);
 
         Packets.registerAll(new Packets.Registrar()

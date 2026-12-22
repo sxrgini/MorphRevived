@@ -55,9 +55,14 @@ public class MorphSelectorScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt)
+    public void extractRenderState(GuiGraphicsExtractor g)
     {
-        super.extractRenderState(g, mx, my, dt);
+        morph$draw(g, g.mouseX(), g.mouseY(), g.deltaTracker().getGameTimeDeltaPartialTick(false));
+    }
+
+    private void morph$draw(GuiGraphicsExtractor g, int mx, int my, float dt)
+    {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 6, 0xFFFFFFFF);
         grid.render(g, font, mx, my, dt);
         if(!ClientState.canMorph)

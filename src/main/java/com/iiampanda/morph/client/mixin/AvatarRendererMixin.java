@@ -22,7 +22,7 @@ public abstract class AvatarRendererMixin
         MorphRenderer.remember(entity, state, partial);
     }
 
-    @Inject(method = "renderRightHand", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "submitRightHand", at = @At("HEAD"), cancellable = true)
     private void morph$hideRightHand(PoseStack ps, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve, CallbackInfo ci)
     {
         if(MorphArm.render((net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?, ?>)(Object)this, ps, collector, light, net.minecraft.world.entity.HumanoidArm.RIGHT))
@@ -31,7 +31,7 @@ public abstract class AvatarRendererMixin
         }
     }
 
-    @Inject(method = "renderLeftHand", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "submitLeftHand", at = @At("HEAD"), cancellable = true)
     private void morph$hideLeftHand(PoseStack ps, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve, CallbackInfo ci)
     {
         if(MorphArm.render((net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?, ?>)(Object)this, ps, collector, light, net.minecraft.world.entity.HumanoidArm.LEFT))
@@ -40,13 +40,13 @@ public abstract class AvatarRendererMixin
         }
     }
 
-    @Inject(method = "renderRightHand", at = @At("RETURN"))
+    @Inject(method = "submitRightHand", at = @At("RETURN"))
     private void morph$afterRightHand(PoseStack ps, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve, CallbackInfo ci)
     {
         MorphArm.finish();
     }
 
-    @Inject(method = "renderLeftHand", at = @At("RETURN"))
+    @Inject(method = "submitLeftHand", at = @At("RETURN"))
     private void morph$afterLeftHand(PoseStack ps, SubmitNodeCollector collector, int light, Identifier skin, boolean sleeve, CallbackInfo ci)
     {
         MorphArm.finish();

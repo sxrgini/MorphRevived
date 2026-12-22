@@ -14,7 +14,7 @@ public final class ServerPackets
     {
         if(packet instanceof Packets.ReportEmissive payload)
         {
-            if(player.level().getServer().isSingleplayer() || net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS).test(player.createCommandSourceStack()))
+            if(player.level().getServer().isSingleplayer() || net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(player.createCommandSourceStack()))
             {
                 com.iiampanda.morph.common.mob.MobProfileManager.markEmissive(payload.entities());
             }

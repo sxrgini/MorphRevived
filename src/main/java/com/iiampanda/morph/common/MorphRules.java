@@ -278,7 +278,7 @@ public final class MorphRules
 
     private static GameRule<Boolean> create(String id, boolean value)
     {
-        return Registry.register(BuiltInRegistries.GAME_RULE, id, new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, value, FeatureFlagSet.of()));
+        return Registry.register(BuiltInRegistries.GAME_RULE, id, new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, net.minecraft.commands.arguments.BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, value, FeatureFlagSet.of()));
     }
 
     public static void register()

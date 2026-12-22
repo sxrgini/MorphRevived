@@ -268,7 +268,7 @@ public class MorphGrid
         {
             drawEntity(g, e, tx + TILE_W / 2, ty + TILE_H / 2 + 4, isHover, mc, dt);
         }
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, fav ? STAR_ON : STAR_OFF, tx + TILE_W - STAR - 4, ty + 4, 0F, 0F, STAR, STAR, STAR, STAR);
+        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, fav ? STAR_ON : STAR_OFF, tx + TILE_W - STAR - 4, ty + 4, 0F, 0F, STAR, STAR, STAR, STAR);
         if(v.baby && count <= 1)
         {
             g.text(font, "b", tx + 5, ty + 5, 0xFF9AD0FF, true);

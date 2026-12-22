@@ -153,7 +153,7 @@ public class SwallowBlocksTrait extends Trait<SwallowBlocksTrait> implements IEv
                         q.resetFallDistance();
                         for(var a : applied)
                         {
-                            sp.level().playSound(null, q.getX(), q.getY(), q.getZ(), a.soundSettings().hitSound(), SoundSource.PLAYERS, 1F, 1F);
+                            a.soundSettings().hitSound().ifPresent(h -> sp.level().playSound(null, q.getX(), q.getY(), q.getZ(), h, SoundSource.PLAYERS, 1F, 1F));
                             break;
                         }
                     }
