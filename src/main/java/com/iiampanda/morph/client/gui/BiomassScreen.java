@@ -238,7 +238,7 @@ public class BiomassScreen extends Screen
             {
                 boolean eff = icon.getNamespace().equals("minecraft");
                 int sz = eff ? 18 : 16;
-                g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, icon, x + (eff ? 3 : 4), y + (eff ? 4 : 5), 0F, 0F, sz, sz, sz, sz);
+                g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, icon, x + (eff ? 3 : 4), y + (eff ? 4 : 5), 0F, 0F, sz, sz, sz, sz);
             }
             g.text(font, Component.translatable(t.getTranslationKeyRoot() + ".name"), tx, y + 3, on ? 0xFFFFFFFF : 0xFF888888, false);
             Component desc = Component.translatable(t.getTranslationKeyRoot() + ".desc");
@@ -268,9 +268,14 @@ public class BiomassScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt)
+    public void extractRenderState(GuiGraphicsExtractor g)
     {
-        super.extractRenderState(g, mx, my, dt);
+        morph$draw(g, g.mouseX(), g.mouseY(), g.deltaTracker().getGameTimeDeltaPartialTick(false));
+    }
+
+    private void morph$draw(GuiGraphicsExtractor g, int mx, int my, float dt)
+    {
+        super.extractRenderState(g);
         g.centeredText(font, title, width / 2, 8, 0xFFFFFFFF);
 
         double max = Upgrades.maxBiomass(ClientState.DATA);
@@ -328,7 +333,7 @@ public class BiomassScreen extends Screen
                     if(Upgrades.canPurchase(ClientState.DATA, info.id))
                     {
                         Platform.sendToServer(new Packets.PurchaseUpgrade(info.id));
-                        minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.2F));
+                        minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.2F, 1F));
                     }
                     return true;
                 }

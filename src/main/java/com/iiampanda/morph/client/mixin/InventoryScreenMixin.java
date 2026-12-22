@@ -3,7 +3,6 @@ package com.iiampanda.morph.client.mixin;
 import com.iiampanda.morph.common.MorphRules;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -21,7 +20,7 @@ public abstract class InventoryScreenMixin
     @Unique private static final Identifier MORPH_LOCKED = Identifier.fromNamespaceAndPath("morph", "textures/gui/locked.png");
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
-    private void morph$locks(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci)
+    private void morph$locks(GuiGraphicsExtractor graphics, CallbackInfo ci)
     {
         LocalPlayer p = Minecraft.getInstance().player;
         if(p == null)
@@ -32,7 +31,7 @@ public abstract class InventoryScreenMixin
         {
             if(!MorphRules.slotAllowed(p, s.index))
             {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, MORPH_LOCKED, ((AbstractContainerScreenAccessor)this).morph$leftPos() + s.x, ((AbstractContainerScreenAccessor)this).morph$topPos() + s.y, 0F, 0F, 16, 16, 16, 16);
+                graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, MORPH_LOCKED, ((AbstractContainerScreenAccessor)this).morph$leftPos() + s.x, ((AbstractContainerScreenAccessor)this).morph$topPos() + s.y, 0F, 0F, 16, 16, 16, 16);
             }
         }
     }

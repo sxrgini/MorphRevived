@@ -31,9 +31,10 @@ public class MorphNeoForge
     public MorphNeoForge(IEventBus modBus)
     {
         Platform.set(new NeoForgePlatform());
-        Morph.init("NeoForge 26.3");
+        Morph.init("NeoForge 26.4");
 
         modBus.addListener(RegisterEvent.class, event -> event.register(Registries.SOUND_EVENT, helper -> helper.register(Morph.SOUND_ID, Morph.MORPH_SOUND)));
+        modBus.addListener(RegisterEvent.class, event -> event.register(Registries.GAME_RULE, helper -> com.iiampanda.morph.common.MorphRules.registerAll(helper::register)));
         modBus.addListener(RegisterPayloadHandlersEvent.class, event ->
         {
             PayloadRegistrar reg = event.registrar("1");

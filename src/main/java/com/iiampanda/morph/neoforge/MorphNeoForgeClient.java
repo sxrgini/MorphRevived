@@ -11,7 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -28,8 +28,8 @@ public class MorphNeoForgeClient
                 event.register(key);
             }
         });
-        modBus.addListener(RegisterGuiLayersEvent.class, event ->
-                event.registerAboveAll(Identifier.fromNamespaceAndPath(Morph.MOD_ID, "hud"), HudOverlay::render));
+        modBus.addListener(RegisterHudLayersEvent.class, event ->
+                event.registerAboveAll(Identifier.fromNamespaceAndPath(Morph.MOD_ID, "hud"), g -> HudOverlay.render(g, g.deltaTracker())));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> MorphClient.tick(Minecraft.getInstance()));
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> MorphClient.onDisconnect());
     }

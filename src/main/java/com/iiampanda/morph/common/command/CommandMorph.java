@@ -8,16 +8,15 @@ import com.iiampanda.morph.common.mob.MobProfileManager;
 import com.iiampanda.morph.common.mob.VariantFactory;
 import com.iiampanda.morph.common.morph.MorphManager;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
-import net.minecraft.commands.synchronization.SuggestionProviders;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -37,19 +36,33 @@ public final class CommandMorph
         return new SimpleCommandExceptionType(Component.translatable(key));
     }
 
+    private static java.util.concurrent.CompletableFuture<com.mojang.brigadier.suggestion.Suggestions> suggestMobs(net.minecraft.server.MinecraftServer server, CommandContext<? extends net.minecraft.commands.suggestions.SuggestionContext> c, com.mojang.brigadier.suggestion.SuggestionsBuilder builder)
+    {
+        String start = builder.getRemaining().toLowerCase(java.util.Locale.ROOT);
+        for(Identifier id : BuiltInRegistries.ENTITY_TYPE.keySet())
+        {
+            net.minecraft.world.entity.EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.getValue(id);
+            if(t.canSummon() && (id.toString().startsWith(start) || id.getPath().startsWith(start)))
+            {
+                builder.suggest(id.toString());
+            }
+        }
+        return builder.buildFuture();
+    }
+
     public static void register(CommandDispatcher<CommandSourceStack> d)
     {
-        d.register(Commands.literal("morph").requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+        d.register(Commands.literal("morph").requires(net.minecraft.commands.Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("morph").then(Commands.argument("targets", EntityArgument.players())
-                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.cast(SuggestionProviders.SUMMONABLE_ENTITIES))
+                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly(CommandMorph::suggestMobs))
                                 .executes(c -> run(c, Action.MORPH, false))
                                 .then(Commands.literal("baby").executes(c -> run(c, Action.MORPH, true))))))
                 .then(Commands.literal("acquire").then(Commands.argument("targets", EntityArgument.players())
-                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.cast(SuggestionProviders.SUMMONABLE_ENTITIES))
+                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly(CommandMorph::suggestMobs))
                                 .executes(c -> run(c, Action.ACQUIRE, false))
                                 .then(Commands.literal("baby").executes(c -> run(c, Action.ACQUIRE, true))))))
                 .then(Commands.literal("forget").then(Commands.argument("targets", EntityArgument.players())
-                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.cast(SuggestionProviders.SUMMONABLE_ENTITIES))
+                        .then(Commands.argument("mob", IdentifierArgument.id()).suggests(SuggestionProviders.serverOnly(CommandMorph::suggestMobs))
                                 .executes(c -> run(c, Action.FORGET, false))
                                 .then(Commands.literal("baby").executes(c -> run(c, Action.FORGET, true))))))
                 .then(Commands.literal("demorph").then(Commands.argument("targets", EntityArgument.players()).executes(c ->
@@ -67,9 +80,9 @@ public final class CommandMorph
                     return n;
                 })))
                 .then(Commands.literal("biomass").then(Commands.literal("add").then(Commands.argument("targets", EntityArgument.players())
-                        .then(Commands.argument("amount", DoubleArgumentType.doubleArg()).executes(c ->
+                        .then(Commands.argument("amount", DoubleArgument.doubleArg()).executes(c ->
                         {
-                            double amount = DoubleArgumentType.getDouble(c, "amount");
+                            double amount = DoubleArgument.getDouble(c, "amount");
                             for(ServerPlayer p : EntityArgument.getPlayers(c, "targets"))
                             {
                                 MorphManager.addBiomass(p, amount);

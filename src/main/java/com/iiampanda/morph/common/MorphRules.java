@@ -278,7 +278,15 @@ public final class MorphRules
 
     private static GameRule<Boolean> create(String id, boolean value)
     {
-        return Registry.register(BuiltInRegistries.GAME_RULE, id, new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, BoolArgumentType.bool(), GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, value, FeatureFlagSet.of()));
+        return new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.BOOL, net.minecraft.commands.arguments.BooleanArgument.INSTANCE, GameRuleTypeVisitor::visitBoolean, Codec.BOOL, b -> b ? 1 : 0, value, FeatureFlagSet.of());
+    }
+
+    public static void registerAll(java.util.function.BiConsumer<net.minecraft.resources.Identifier, GameRule<Boolean>> reg)
+    {
+        reg.accept(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "morph_can_use_inventory"), INVENTORY);
+        reg.accept(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "morph_can_interact"), INTERACT);
+        reg.accept(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "morph_can_use_crafting_grid"), CRAFTING);
+        reg.accept(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "morph_hotbar_only"), HOTBAR);
     }
 
     public static void register()
